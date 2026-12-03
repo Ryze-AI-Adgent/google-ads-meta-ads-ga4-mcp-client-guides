@@ -22,7 +22,7 @@
 
 ## Workflow preview
 
-<!-- RYZE_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/d60c16a8-0d5c-40e0-b361-54356198bed1
 
 <p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Google Ads + Meta Ads + GA4 - MCP Server workflow comparison"></p>
 

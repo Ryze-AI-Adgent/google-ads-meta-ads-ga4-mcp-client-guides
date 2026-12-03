@@ -1,53 +1,72 @@
 {
-  "name": "Google Meta Ads GA4 MCP Workflow",
+  "name": "Ryze MCP: read-only ad and analytics report",
   "nodes": [
     {
       "parameters": {
         "options": {}
       },
-      "id": "mcp-trigger",
-      "name": "MCP Server Trigger",
-      "type": "n8n-nodes-langchain.mcpTrigger",
-      "typeVersion": 1,
-      "position": [250, 300]
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        256
+      ],
+      "id": "d43d277d-1e02-4431-8530-7e1bec20bc6f",
+      "name": "When chat message received"
     },
     {
       "parameters": {
-        "url": "YOUR_MCP_ENDPOINT_URL",
-        "authentication": "none",
-        "options": {}
+        "options": {
+          "systemMessage": "Create read-only Google Ads, Meta Ads or GA4 reports for the requested account and dates. Never change campaigns or publish anything."
+        }
       },
-      "id": "mcp-client",
-      "name": "MCP Client - Ads & Analytics",
-      "type": "n8n-nodes-langchain.mcpClientTool",
-      "typeVersion": 1,
-      "position": [500, 300]
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        1168,
+        256
+      ],
+      "id": "cdc0af19-03a5-495c-a230-c92d2d139b49",
+      "name": "AI Agent"
     },
     {
       "parameters": {
-        "model": "gpt-4",
-        "options": {}
+        "endpointUrl": "https://connector.get-ryze.ai/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "bearerAuth",
+        "options": {
+          "timeout": 60000
+        }
       },
-      "id": "ai-agent",
-      "name": "AI Agent",
-      "type": "n8n-nodes-langchain.agent",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        1312,
+        560
+      ],
+      "id": "02bcf34b-1c9f-4347-9c5f-64e3f2dc68ab",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3-pro-preview",
+        "options": {
+          "maxOutputTokens": 2048
+        }
+      },
+      "id": "dfacd92b-457b-4f36-9cc4-e24efe9887a4",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
-      "position": [750, 300]
+      "position": [
+        1008,
+        528
+      ]
     }
   ],
+  "pinData": {},
   "connections": {
-    "MCP Server Trigger": {
-      "main": [
-        [
-          {
-            "node": "MCP Client - Ads & Analytics",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "MCP Client - Ads & Analytics": {
+    "When chat message received": {
       "main": [
         [
           {
@@ -57,9 +76,33 @@
           }
         ]
       ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
+  "active": false,
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": []
 }

@@ -1,6 +1,6 @@
 # Example Prompts & Use Cases
 
-Real-world prompts you can use with any AI assistant connected to this MCP server.
+Try these prompts in an assistant connected to the hosted MCP server. Pick the examples that match your platform and the task you want to run.
 
 ---
 
@@ -145,7 +145,7 @@ List all data streams for my GA4 property
 What custom dimensions and metrics do I have configured?
 Show me my data retention settings
 What enhanced measurement events are enabled?
-Check my attribution settings — am I using data-driven or last-click?
+Check my attribution settings. Am I using data-driven or last-click?
 ```
 
 ### Audiences & Events
@@ -169,14 +169,14 @@ Check if Search Ads 360 is connected to my GA4
 ### Spend Comparison
 ```
 Compare my total Google Ads and Meta Ads spend for March 2026
-Which platform gives me better ROAS — Google or Meta?
+Which platform gives me better ROAS, Google or Meta?
 Show me daily spend trends across both platforms for the last 30 days
 ```
 
 ### Conversion Analysis
 ```
 Pull GA4 conversion data and compare it with Google Ads reported conversions
-Which platform is driving more form submissions — Google Ads or Meta Ads?
+Which platform is driving more form submissions, Google Ads or Meta Ads?
 Show me the customer journey: which channels assist conversions in GA4?
 ```
 

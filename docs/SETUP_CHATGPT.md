@@ -1,6 +1,6 @@
 # ChatGPT Setup Guide
 
-Connect the Google Meta Ads GA4 MCP server to ChatGPT.
+Connect ChatGPT to the hosted MCP server for Google Ads, Meta Ads, and GA4.
 
 ---
 
@@ -23,7 +23,7 @@ Connect the Google Meta Ads GA4 MCP server to ChatGPT.
 ### Step 2: Configure the Connector
 
 - **Name:** `Google Meta Ads GA4`
-- **MCP Server URL:** `YOUR_MCP_ENDPOINT_URL`
+- **MCP Server URL:** `https://connector.get-ryze.ai/mcp`
 - **Authentication:** OAuth (will prompt on first use)
 
 ### Step 3: Save and Test
@@ -31,7 +31,7 @@ Connect the Google Meta Ads GA4 MCP server to ChatGPT.
 1. Click **Save**
 2. Start a new chat
 3. Type: `List all my Google Ads campaigns`
-4. ChatGPT will request permission to use the connector — click **Allow**
+4. When ChatGPT asks for permission, click **Allow**.
 
 ---
 
@@ -39,7 +39,7 @@ Connect the Google Meta Ads GA4 MCP server to ChatGPT.
 
 ### First-time setup for each platform
 
-When you first use a platform's tools, you'll be prompted to authenticate:
+Sign in when you first use tools for a platform.
 
 - **Google Ads:** OAuth sign-in with your Google account
 - **Meta Ads:** OAuth sign-in with your Facebook/Meta account
@@ -57,7 +57,7 @@ When you first use a platform's tools, you'll be prompted to authenticate:
    - `"Show me my Google Ads accounts"`
    - `"List my Meta ad accounts"`
 2. Be specific about date ranges: `"Show campaign performance for the last 7 days"`
-3. Use natural language — ChatGPT will select the right tools automatically
+3. Describe your task in plain language so ChatGPT can choose the right tools.
 
 ---
 

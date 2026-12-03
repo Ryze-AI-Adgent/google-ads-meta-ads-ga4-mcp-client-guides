@@ -1,6 +1,6 @@
 # Cursor & Cline Setup Guide
 
-Connect the Google Meta Ads GA4 MCP server to Cursor IDE or Cline.
+Connect Cursor or Cline to the hosted MCP server for Google Ads, Meta Ads, and GA4.
 
 ---
 
@@ -14,7 +14,7 @@ Create or edit `~/.cursor/mcp.json`:
 {
   "mcpServers": {
     "google-meta-ads-ga4": {
-      "url": "YOUR_MCP_ENDPOINT_URL"
+      "url": "https://connector.get-ryze.ai/mcp"
     }
   }
 }
@@ -49,7 +49,7 @@ Add the following configuration:
 ```json
 {
   "google-meta-ads-ga4": {
-    "url": "YOUR_MCP_ENDPOINT_URL"
+    "url": "https://connector.get-ryze.ai/mcp"
   }
 }
 ```
@@ -66,9 +66,9 @@ Use the list_accounts tool to show my Google Ads accounts
 
 ## Use Cases for Cursor/Cline
 
-While primarily code editors, these tools are great for:
+You can use Cursor and Cline to work with ad data while you build software.
 
-- **Building ad dashboards** — Query live ad data while writing dashboard code
-- **Generating reports** — Pull metrics directly into your development workflow
-- **Automation scripts** — Test API calls interactively before writing automation code
-- **Data analysis** — Combine ad data with your application's analytics code
+- **Building ad dashboards** - Query live ad data while writing dashboard code
+- **Generating reports** - Pull metrics directly into your development workflow
+- **Automation scripts** - Test API calls interactively before writing automation code
+- **Data analysis** - Combine ad data with your application's analytics code

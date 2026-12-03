@@ -1,6 +1,6 @@
 # Windsurf Setup Guide
 
-Connect the Google Meta Ads GA4 MCP server to Windsurf IDE.
+Connect Windsurf to the hosted MCP server for Google Ads, Meta Ads, and GA4.
 
 ---
 
@@ -14,7 +14,7 @@ Create or edit `~/.codeium/windsurf/mcp_config.json`:
 {
   "mcpServers": {
     "google-meta-ads-ga4": {
-      "url": "YOUR_MCP_ENDPOINT_URL"
+      "url": "https://connector.get-ryze.ai/mcp"
     }
   }
 }
@@ -36,8 +36,8 @@ List my Google Ads accounts
 
 ## Tips
 
-- Use Windsurf's Cascade for multi-step ad management workflows
-- Combine with code generation — build dashboards that pull live data
+- Use Cascade for ad management tasks that take several steps.
+- Use the coding tools to build dashboards that pull live data.
 - Windsurf supports tool chaining, so you can say things like:
   ```
   Get my top 5 Google Ads campaigns by spend, then check their Meta Ads equivalents

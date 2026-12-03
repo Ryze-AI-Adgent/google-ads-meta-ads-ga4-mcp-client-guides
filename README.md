@@ -1,38 +1,84 @@
-# Google Ads + Meta Ads + GA4 — MCP Server
+<!-- ryze-readme-header-v7 -->
 
-> **The unified MCP server for managing Google Ads, Meta (Facebook/Instagram) Ads, and Google Analytics 4 from any AI assistant.**
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-google-ads-meta-ads-ga4-mcp-client-guides&amp;utm_content=readme_logo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/ryze-wordmark-dark.png">
+      <img alt="Ryze AI" src="assets/ryze-wordmark-light.png" width="270">
+    </picture>
+  </a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![MCP Protocol](https://img.shields.io/badge/MCP-Protocol-blue)](https://modelcontextprotocol.io)
-[![Google Ads](https://img.shields.io/badge/Google%20Ads-API%20v20-4285F4?logo=google-ads&logoColor=white)](#google-ads-tools)
-[![Meta Ads](https://img.shields.io/badge/Meta%20Ads-Marketing%20API-0081FB?logo=meta&logoColor=white)](#meta-ads-tools)
-[![GA4](https://img.shields.io/badge/GA4-Data%20API-E37400?logo=google-analytics&logoColor=white)](#google-analytics-4-tools)
-[![Powered by Ryze AI](https://img.shields.io/badge/Powered%20by-Ryze%20AI-FF6B35?logo=rocket&logoColor=white)](https://www.get-ryze.ai/)
+<h1 align="center">Ryze AI - Google Ads, Meta Ads, and GA4 MCP Setup Guides</h1>
 
-<!-- ![Banner](assets/banner.png) -->
+<p align="center">Connect Google Ads, Meta Ads, and GA4 to your assistant through the hosted <a href="https://www.get-ryze.ai/">Ryze AI</a> MCP connector. This repository provides setup guides, example prompts, and a tool reference.</p>
 
-### Watch: Google Ads & Meta Ads Account Audit with Claude MCP
+<p align="center"><a href="#workflow-preview">Workflow preview</a> · <a href="#quick-start">Quick Start</a> · <a href="#related-ryze-repositories">Related repositories</a> · <a href="#license">License</a></p>
 
-> See how to run a full Google Ads and Meta Ads account audit using Claude with MCP — from data pull to automated audit report and presentation, in minutes instead of hours.
+<p align="center">
+  <a href="https://www.get-ryze.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=ryze-google-ads-meta-ads-ga4-mcp-client-guides&amp;utm_content=readme_badge"><img alt="Ryze AI" src="https://img.shields.io/badge/Ryze_AI-FF6B35"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
+</p>
 
-https://github.com/user-attachments/assets/2f931292-a3af-4010-a72e-38b8cf6e62ba
+## Workflow preview
 
-**What you'll see:** Connect your ad accounts → Claude analyzes campaign performance, budget efficiency, and targeting gaps across Google Ads & Meta Ads → generates a complete audit report with recommendations → builds a ready-to-share presentation. **[Try it free on Ryze AI →](https://www.get-ryze.ai/)**
+<!-- RYZE_VIDEO_ATTACHMENT -->
 
-One MCP server. Three platforms. **250+ tools.** Manage all your advertising and analytics from ChatGPT, Claude, Cursor, n8n, Windsurf, and more. Powered by [Ryze AI](https://www.get-ryze.ai/).
+<p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Google Ads + Meta Ads + GA4 - MCP Server workflow comparison"></p>
 
----
+| Capability | Without [Ryze](https://www.get-ryze.ai/) | With [Ryze](https://www.get-ryze.ai/) |
+| --- | :---: | :---: |
+| Summarize exported Google Ads and Meta Ads reports | ✅ | ✅ |
+| Compare spend for the same date range | ✅ | ✅ |
+| Retrieve current data from connected ad accounts | ❌ | ✅ |
+| Query connected GA4 for traffic and key events | ❌ | ✅ |
+| Submit supported campaign changes for approval | ❌ | ✅ |
+
+Review exported ad reports with the examples here, or [connect Ryze](https://help.get-ryze.ai/claude/connect) to pull live ad and analytics data through MCP.
+
+The video walks through connecting Google Ads and Meta Ads in Claude, reviewing campaign performance, and writing an audit report.
+
+## Overview
+
+> **Use one hosted MCP connector to report on Google Ads, Meta Ads, and Google Analytics 4 and manage supported campaigns.**
+
+
+
+The [Ryze AI](https://www.get-ryze.ai/) connector offers **250+ tools** for advertising and analytics. You can connect it to ChatGPT, Claude, Cursor, n8n, Windsurf, and the other clients listed below.
+
+## Quick Start
+
+Use [Ryze AI](https://www.get-ryze.ai/) in your browser or add the hosted [Ryze](https://www.get-ryze.ai/) MCP to your preferred client. Sign in, select your workspace, and connect the Google Ads, Meta Ads, or Google Analytics accounts you need. Live reports require an active plan or trial.
+
+### Claude and Claude Code
+
+For Claude or Claude Desktop, use the [Ryze connector setup guide](https://help.get-ryze.ai/claude/connect). For Claude Code:
+
+```bash
+claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
+```
+
+Open `/mcp` to finish signing in. Then try listing your connected accounts or requesting a read-only report. See the [Claude setup guide](docs/SETUP_CLAUDE.md).
+
+### Other clients
+
+- [ChatGPT setup](https://help.get-ryze.ai/chatgpt/connect)
+- [Grok setup](https://help.get-ryze.ai/grok/connect)
+- [Cursor example](configs/cursor_mcp.json)
+- [n8n setup](docs/SETUP_N8N.md)
+
+To work with local files, export a report from each platform and use the read-only examples with those exports. To make changes to connected accounts, approve each proposed change through [Ryze](https://www.get-ryze.ai/) before the assistant executes it.
 
 ## Why This Exists
 
-Marketers and agencies juggle Google Ads, Meta Ads, and GA4 daily — each with its own dashboard, API, and workflow. Existing MCP servers only cover **one platform at a time**, forcing you to install and configure multiple tools.
+Google Ads, Meta Ads, and GA4 each have their own dashboard and API. Managing them separately means switching tools to compare results.
 
-**This server unifies everything:**
+**What you can do with one connector**
 
 | Problem | Solution |
 |---------|----------|
 | Separate MCP servers per platform | One server, all platforms |
-| Complex local setup with API keys | Remote MCP — connect in 2 minutes |
+| Complex local setup with API keys | Remote MCP - connect in 2 minutes |
 | Read-only access (official Google MCP) | Full read + write across all platforms |
 | No analytics integration | GA4 built-in for data-driven decisions |
 
@@ -50,7 +96,6 @@ Marketers and agencies juggle Google Ads, Meta Ads, and GA4 daily — each with 
 | Windsurf | **Supported** | [Setup Guide](docs/SETUP_WINDSURF.md) |
 | n8n | **Supported** | [Setup Guide](docs/SETUP_N8N.md) |
 | Codex CLI | **Supported** | [Config](configs/codex_config.toml) |
-| Gemini CLI | **Supported** | [Setup Guide](docs/SETUP_CLAUDE.md#gemini-cli) |
 | Cline | **Supported** | [Setup Guide](docs/SETUP_CURSOR.md#cline) |
 
 ---
@@ -59,40 +104,40 @@ Marketers and agencies juggle Google Ads, Meta Ads, and GA4 daily — each with 
 
 ### Google Ads (150+ tools)
 
-- **Campaign Management** — Create, update, pause, and delete Search, Display, Shopping, PMax, Demand Gen, Video, and App campaigns
-- **Keyword Research** — Keyword Planner integration with volume, CPC, and competition data
-- **Bidding & Budgets** — Portfolio strategies, shared budgets, bid adjustments by device/location/schedule
-- **Ad Creation** — Responsive Search Ads, Display Ads, Demand Gen Ads, App Ads with full creative control
-- **Audience Targeting** — Custom audiences, remarketing lists, customer match, combined audiences
-- **Performance Analytics** — Campaign/ad group/keyword/ad-level metrics, search terms, ROAS calculations
-- **Extensions** — Sitelinks, callouts, calls, images, prices, promotions, structured snippets, lead forms
-- **Experiments** — A/B testing with experiment creation, scheduling, and promotion
-- **Negative Keywords** — Campaign-level, shared sets, auto-suggestions
-- **Labels & Organization** — Create and apply labels across campaigns, ad groups, and ads
-- **Conversion Tracking** — Create actions, upload conversions, custom variables, value rules
+- **Campaign Management** - Create, update, pause, and delete Search, Display, Shopping, PMax, Demand Gen, Video, and App campaigns
+- **Keyword Research** - Keyword Planner integration with volume, CPC, and competition data
+- **Bidding & Budgets** - Portfolio strategies, shared budgets, bid adjustments by device/location/schedule
+- **Ad Creation** - Responsive Search Ads, Display Ads, Demand Gen Ads, App Ads with full creative control
+- **Audience Targeting** - Custom audiences, remarketing lists, customer match, combined audiences
+- **Performance Analytics** - Campaign/ad group/keyword/ad-level metrics, search terms, ROAS calculations
+- **Extensions** - Sitelinks, callouts, calls, images, prices, promotions, structured snippets, lead forms
+- **Experiments** - A/B testing with experiment creation, scheduling, and promotion
+- **Negative Keywords** - Campaign-level, shared sets, auto-suggestions
+- **Labels & Organization** - Create and apply labels across campaigns, ad groups, and ads
+- **Conversion Tracking** - Create actions, upload conversions, custom variables, value rules
 
 ### Meta Ads (80+ tools)
 
-- **Campaign CRUD** — Create, read, update, and delete campaigns with full objective support
-- **Ad Set Management** — Budget, schedule, placement, and optimization controls
-- **Creative Management** — Ad creatives, image/video upload, carousel and collection formats
-- **Audience Targeting** — Custom audiences, lookalikes, interest/behavior/demographic targeting
-- **Lead Generation** — Lead forms, lead retrieval, test leads
-- **Product Catalogs** — Catalog management, product feeds, product sets
-- **Performance Insights** — Account/campaign/ad set/ad-level metrics with breakdowns
-- **Page Management** — Page posts, promotable posts, page insights, boosted posts
-- **Business Management** — Business info, users, pages, Instagram accounts, pixels
+- **Campaign CRUD** - Create, read, update, and delete campaigns with full objective support
+- **Ad Set Management** - Budget, schedule, placement, and optimization controls
+- **Creative Management** - Ad creatives, image/video upload, carousel and collection formats
+- **Audience Targeting** - Custom audiences, lookalikes, interest/behavior/demographic targeting
+- **Lead Generation** - Lead forms, lead retrieval, test leads
+- **Product Catalogs** - Catalog management, product feeds, product sets
+- **Performance Insights** - Account/campaign/ad set/ad-level metrics with breakdowns
+- **Page Management** - Page posts, promotable posts, page insights, boosted posts
+- **Business Management** - Business info, users, pages, Instagram accounts, pixels
 
 ### Google Analytics 4 (20+ tools)
 
-- **Reporting** — Run standard reports, pivot reports, and realtime reports
-- **Audience Analysis** — List audiences, channel groups, and segments
-- **Property Configuration** — Data streams, enhanced measurement, data retention settings
-- **Attribution** — Attribution settings and model configuration
-- **Key Events** — List and analyze conversion events
-- **Integrations** — BigQuery links, DV360 links, Search Ads links, Firebase links
-- **Annotations** — Property-level annotations for tracking changes
-- **Metadata** — Available dimensions, metrics, and compatibility checks
+- **Reporting** - Run standard reports, pivot reports, and realtime reports
+- **Audience Analysis** - List audiences, channel groups, and segments
+- **Property Configuration** - Data streams, enhanced measurement, data retention settings
+- **Attribution** - Attribution settings and model configuration
+- **Key Events** - List and analyze conversion events
+- **Integrations** - BigQuery links, DV360 links, Search Ads links, Firebase links
+- **Annotations** - Property-level annotations for tracking changes
+- **Metadata** - Available dimensions, metrics, and compatibility checks
 
 ### Cross-Platform Capabilities
 
@@ -100,79 +145,6 @@ Marketers and agencies juggle Google Ads, Meta Ads, and GA4 daily — each with 
 - Correlate ad spend with GA4 conversion data
 - Unified ROAS analysis across platforms
 - Cross-platform budget allocation recommendations
-
----
-
-## Quick Start
-
-### Claude Desktop (Recommended)
-
-Add to your `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "google-meta-ads-ga4": {
-      "url": "YOUR_MCP_ENDPOINT_URL"
-    }
-  }
-}
-```
-
-> **Config file location:**
-> - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-> - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-See the full [Claude Setup Guide](docs/SETUP_CLAUDE.md) for detailed instructions.
-
-### ChatGPT
-
-1. Go to **Settings** > **Connectors** > **Add custom connector**
-2. Enter the MCP endpoint URL: `YOUR_MCP_ENDPOINT_URL`
-3. Name it `Google Meta Ads GA4`
-4. Click **Save**
-
-See the full [ChatGPT Setup Guide](docs/SETUP_CHATGPT.md).
-
-### Grok Bot
-
-Ryze AI is a built-in connector in Grok Bot, no endpoint URL needed:
-
-1. Open **Connect Apps** in Grok Bot
-2. Search `Ryze AI` and click **Add**
-3. Sign in to Ryze, pick your workspaces and click **Allow connection**
-
-See the [Grok Bot guide](https://www.get-ryze.ai/grok) and the [step-by-step setup with screenshots](https://help.get-ryze.ai/grok/connect).
-
-### Cursor / Windsurf
-
-Add to your MCP config (`~/.cursor/mcp.json` or `~/.codeium/windsurf/mcp_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "google-meta-ads-ga4": {
-      "url": "YOUR_MCP_ENDPOINT_URL"
-    }
-  }
-}
-```
-
-### n8n
-
-Use the **MCP Server Trigger** node with Streamable HTTP:
-
-1. Add an **MCP Client** node to your workflow
-2. Set the Server URL to: `YOUR_MCP_ENDPOINT_URL`
-3. Enable Bearer authentication (recommended)
-
-See the full [n8n Setup Guide](docs/SETUP_N8N.md) or import the [ready-made workflow template](configs/n8n_workflow.json).
-
-### Claude Code
-
-```bash
-claude mcp add google-meta-ads-ga4 --transport sse YOUR_MCP_ENDPOINT_URL
-```
 
 ---
 
@@ -238,14 +210,14 @@ claude mcp add google-meta-ads-ga4 --transport sse YOUR_MCP_ENDPOINT_URL
                                                             Platforms
 ```
 
-Your AI assistant communicates with this MCP server using the [Model Context Protocol](https://modelcontextprotocol.io). The server handles authentication and routes requests to the appropriate Google Ads, Meta Ads, or GA4 API.
+Your assistant sends requests to the hosted connector through [MCP](https://modelcontextprotocol.io). The connector handles authentication and forwards each request to the Google Ads, Meta Ads, or GA4 API.
 
 ---
 
 ## All Available Tools
 
 <details>
-<summary><strong>Google Ads Tools (150+)</strong> — Click to expand</summary>
+<summary><strong>Google Ads Tools (150+)</strong> - Click to expand</summary>
 
 #### Account & Campaign Management
 | Tool | Description |
@@ -359,7 +331,7 @@ Your AI assistant communicates with this MCP server using the [Model Context Pro
 </details>
 
 <details>
-<summary><strong>Meta Ads Tools (80+)</strong> — Click to expand</summary>
+<summary><strong>Meta Ads Tools (80+)</strong> - Click to expand</summary>
 
 #### Account & Campaign Management
 | Tool | Description |
@@ -452,7 +424,7 @@ Your AI assistant communicates with this MCP server using the [Model Context Pro
 </details>
 
 <details>
-<summary><strong>Google Analytics 4 Tools (20+)</strong> — Click to expand</summary>
+<summary><strong>Google Analytics 4 Tools (20+)</strong> - Click to expand</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -482,7 +454,7 @@ Your AI assistant communicates with this MCP server using the [Model Context Pro
 </details>
 
 <details>
-<summary><strong>Research Tools</strong> — Click to expand</summary>
+<summary><strong>Research Tools</strong> - Click to expand</summary>
 
 | Tool | Description |
 |------|-------------|
@@ -499,11 +471,11 @@ Your AI assistant communicates with this MCP server using the [Model Context Pro
 
 ## Security & Privacy
 
-- **OAuth 2.1 with PKCE** — Industry-standard authentication
-- **No data storage** — The server does not store your ad data or credentials
-- **Your tokens stay local** — Authentication tokens are stored on your machine only
-- **Read-only by default** — Write operations require explicit confirmation
-- **Scoped access** — Request only the permissions you need
+- **OAuth 2.1 with PKCE** - Industry-standard authentication
+- **No data storage** - The server does not store your ad data or credentials
+- **Your tokens stay local** - Authentication tokens are stored on your machine only
+- **Read-only by default** - Write operations require explicit confirmation
+- **Scoped access** - Request only the permissions you need
 
 ---
 
@@ -518,13 +490,13 @@ No. The MCP server handles authentication via OAuth. You'll be prompted to conne
 <details>
 <summary><strong>Is this free to use?</strong></summary>
 
-Yes, the MCP server is free. You only pay for the AI assistant you use (ChatGPT, Claude, etc.) and any ad spend on the platforms.
+The hosted [Ryze](https://www.get-ryze.ai/) connector requires an active plan or trial for live reports and campaign tools. See the [current plans](https://www.get-ryze.ai/pricing). Ad spend and your AI client are separate.
 </details>
 
 <details>
 <summary><strong>Can I use this with n8n for automation?</strong></summary>
 
-Yes! See the [n8n Setup Guide](docs/SETUP_N8N.md) for Streamable HTTP integration, or import our [ready-made workflow template](configs/n8n_workflow.json).
+Yes. Follow the [n8n Setup Guide](docs/SETUP_N8N.md) to connect through Streamable HTTP, or import the [starter workflow](configs/n8n_workflow.json).
 </details>
 
 <details>
@@ -549,7 +521,7 @@ The server respects Google and Meta API rate limits automatically. For high-volu
 
 ## Contributing
 
-Contributions are welcome! Please see our [issue templates](.github/ISSUE_TEMPLATE/) to report bugs or request features.
+To report a bug or request a feature, use the [issue templates](.github/ISSUE_TEMPLATE/).
 
 1. Fork this repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
@@ -561,13 +533,19 @@ Contributions are welcome! Please see our [issue templates](.github/ISSUE_TEMPLA
 
 ## Star History
 
-If this project helps you manage ads more efficiently, please give it a star! It helps others discover it.
+Star this repository if the guides helped you set up or manage your ad accounts.
 
 ---
 
+## Related [Ryze](https://www.get-ryze.ai/) repositories
+
+- [Ryze AI - Google Ads Claude Skills for Audits, Search Terms, Smart Bidding, Performance Max, and Budget Pacing](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills): Google Ads Claude skills by [Ryze AI](https://www.get-ryze.ai/) for account audits, search terms, Smart Bidding, and Performance Max.
+- [Ryze AI - Conversion Tracking Claude Skills for Google Ads, Meta Ads, and GA4](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills): Claude skills to audit conversion counts, reconcile order IDs and gate checkout tracking changes from exports.
+- [Ryze AI - PPC MCP and Claude PPC Skills](https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ppc-mcp): Claude skills to compare PPC budgets and performance across Google Ads, Meta Ads and Microsoft Ads from exports.
+
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
 
 ---
 
@@ -578,3 +556,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
   <br><br>
   <a href="https://www.get-ryze.ai/">🚀 Get started with Ryze AI</a>
 </p>
+
+---
+
+<p align="center"><a href="https://www.get-ryze.ai/">Ryze AI</a> · <a href="https://help.get-ryze.ai/">Help Center</a></p>

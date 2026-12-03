@@ -1,0 +1,49 @@
+{
+  "id": "P04",
+  "title": "Compare Google and Meta spend",
+  "prompt": "Compare both ad platforms.",
+  "left_title": "Export reports manually",
+  "right_title": "Client + Ryze AI",
+  "left_steps": [
+    "Open both ad managers",
+    "Export spend for the same dates",
+    "Add spend in the same currency"
+  ],
+  "right_steps": [
+    "Use the upstream connection guide",
+    "Ask for both platform totals"
+  ],
+  "left_note": "Two fictional same-currency exports.",
+  "right_note": "Canonical hosted route. Sample response.",
+  "right_kind": "documented",
+  "result_title": "Seven days · two platforms",
+  "rows": [
+    [
+      "Google Ads",
+      "$600"
+    ],
+    [
+      "Meta Ads",
+      "$400"
+    ],
+    [
+      "Total",
+      "$1,000"
+    ]
+  ],
+  "evidence": "README.md; docs/EXAMPLES.md; canonical Hosted Ads MCP README",
+  "icon": "googleads.png",
+  "left_action": "files",
+  "files": [
+    "google-ads.csv",
+    "meta-ads.csv"
+  ],
+  "left_origin": "Google and Meta Ads",
+  "left_target": "Spreadsheet",
+  "left_button": "Compare spend totals",
+  "right_actor": "Claude",
+  "right_state": "Hosted MCP connected",
+  "right_button": "Compare both accounts",
+  "right_progress": "Reading sample spend totals…",
+  "right_done": "Sample total · $1,000"
+}

@@ -12,7 +12,7 @@ Open the [Ryze AI connector in Claude](https://claude.ai/directory/ryze-ai). Alt
 claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
 ```
 
-Open `/mcp` in Claude Code and finish signing in. Ask Claude to list your connected Google Ads or Meta Ads accounts without making changes. Select the account before requesting a report or proposing a change. Approve each write in Ryze before Claude executes it.
+Open `/mcp` in Claude Code and finish signing in. Ask Claude to list your connected Google Ads or Meta Ads accounts without making changes. Select the account before requesting a report or proposing a change. Keep tool approval on in Claude and check each write there: Ryze runs it as soon as Claude sends it.
 
 ## Work from exports
 

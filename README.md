@@ -32,7 +32,7 @@ https://github.com/user-attachments/assets/d60c16a8-0d5c-40e0-b361-54356198bed1
 | Compare spend for the same date range | ✅ | ✅ |
 | Retrieve current data from connected ad accounts | ❌ | ✅ |
 | Query connected GA4 for traffic and key events | ❌ | ✅ |
-| Submit supported campaign changes for approval | ❌ | ✅ |
+| Make supported campaign changes from the chat | ❌ | ✅ |
 
 Review exported ad reports with the examples here, or [connect Ryze](https://help.get-ryze.ai/claude/connect) to pull live ad and analytics data through MCP.
 
@@ -67,7 +67,7 @@ Open `/mcp` to finish signing in. Then try listing your connected accounts or re
 - [Cursor example](configs/cursor_mcp.json)
 - [n8n setup](docs/SETUP_N8N.md)
 
-To work with local files, export a report from each platform and use the read-only examples with those exports. To make changes to connected accounts, approve each proposed change through [Ryze](https://www.get-ryze.ai/) before the assistant executes it.
+To work with local files, export a report from each platform and use the read-only examples with those exports. To make changes to connected accounts, keep tool approval on in your assistant and check each proposed change there: [Ryze](https://www.get-ryze.ai/) runs it as soon as the assistant sends it.
 
 ## Why This Exists
 
@@ -474,7 +474,7 @@ Your assistant sends requests to the hosted connector through [MCP](https://mode
 - **OAuth 2.1 with PKCE** - Industry-standard authentication
 - **Data storage** - Ryze keeps a copy of data synced from your connected platforms for dashboards, reports and the agent. See the [Privacy Policy](https://www.get-ryze.ai/privacy)
 - **Encrypted tokens** - OAuth tokens and API keys that Ryze stores are encrypted with AES-256-GCM. For platforms connected through Pipedream or Zernio, that provider stores the platform tokens
-- **Read-only by default** - Write operations require explicit confirmation
+- **Writes** - The server does not ask for a second confirmation: a write call runs as soon as your assistant sends it. Keep tool approval on in your assistant. The server refuses writes from a teammate with the Read role (roles are available on some Ryze plans)
 - **Scoped access** - Request only the permissions you need
 
 ---

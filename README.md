@@ -472,8 +472,8 @@ Your assistant sends requests to the hosted connector through [MCP](https://mode
 ## Security & Privacy
 
 - **OAuth 2.1 with PKCE** - Industry-standard authentication
-- **No data storage** - The server does not store your ad data or credentials
-- **Your tokens stay local** - Authentication tokens are stored on your machine only
+- **Data storage** - Ryze keeps a copy of data synced from your connected platforms for dashboards, reports and the agent. See the [Privacy Policy](https://www.get-ryze.ai/privacy)
+- **Encrypted tokens** - OAuth tokens and API keys that Ryze stores are encrypted with AES-256-GCM. For platforms connected through Pipedream or Zernio, that provider stores the platform tokens
 - **Read-only by default** - Write operations require explicit confirmation
 - **Scoped access** - Request only the permissions you need
 
